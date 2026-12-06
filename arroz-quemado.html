@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arroz quemado</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografías cálidas y redondeadas para una estética acogedora */
+    :root {
+      --bg-crema: #FFF8EE;
+      --bg-crema-2: #FDEFD9;
+      --durazno: #F6B89E;
+      --durazno-oscuro: #DF8E6E;
+      --menta: #A8DFC9;
+      --menta-oscuro: #68B899;
+      --cafe: #5A3E36;
+      --cafe-suave: #8A685D;
+      --mantequilla: #FCE29C;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      color: var(--cafe);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(252, 226, 156, 0.45) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(168, 223, 201, 0.42) 0%, transparent 40%),
+        radial-gradient(circle at 80% 88%, rgba(246, 184, 158, 0.38) 0%, transparent 42%),
+        linear-gradient(180deg, var(--bg-crema) 0%, var(--bg-crema-2) 100%);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-cute {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Botones con relieve suave pastel y efecto burbuja */
+    .btn-cute {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, background-color 0.2s ease;
+      box-shadow: 0 5px 0 rgba(90, 62, 54, 0.14), 0 8px 18px rgba(90, 62, 54, 0.08);
+    }
+
+    .btn-cute:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(90, 62, 54, 0.16), 0 12px 22px rgba(90, 62, 54, 0.11);
+    }
+
+    .btn-cute:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(90, 62, 54, 0.14), 0 4px 10px rgba(90, 62, 54, 0.08);
+    }
+
+    .btn-cute:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: 0 3px 0 rgba(90, 62, 54, 0.08);
+    }
+
+    /* Tarjetas acogedoras */
+    .card-pastel {
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(8px);
+      border: 2px solid #F1DFC8;
+      box-shadow: 0 12px 30px rgba(90, 62, 54, 0.07);
+    }
+
+    /* Canvas a pantalla completa dentro de su contenedor responsivo */
+    #kitchenCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #kitchenCanvas:active {
+      cursor: grabbing;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between px-3 py-3 sm:px-6 sm:py-5">
+  <!-- Encabezado principal -->
+  <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-3 mb-2">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-2xl bg-[#FCE29C] border-2 border-[#E6C36A] flex items-center justify-center shadow-sm animate-float-slow">
+        <!-- Ícono SVG cute de arrocito -->
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M7 20C7 13.5 11.8 9 18 9C24.2 9 29 13.5 29 20H7Z" fill="#FFFDF9" stroke="#5A3E36" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M6 20H30L27.5 28.5C27 30 25.5 31 23.8 31H12.2C10.5 31 9 30 8.5 28.5L6 20Z" fill="#F6B89E" stroke="#5A3E36" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="15" cy="16.5" r="1.4" fill="#5A3E36"/>
+          <circle cx="21" cy="16.5" r="1.4" fill="#5A3E36"/>
+          <path d="M16.2 18.8C17.2 19.8 18.8 19.8 19.8 18.8" stroke="#5A3E36" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="13" cy="18" rx="1.6" ry="0.9" fill="#E58B73" opacity="0.65"/>
+          <ellipse cx="23" cy="18" rx="1.6" ry="0.9" fill="#E58B73" opacity="0.65"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-cute text-2xl sm:text-3xl font-bold tracking-tight text-[#5A3E36] leading-none">
+          Arroz quemado
+        </h1>
+        <p class="text-xs sm:text-sm text-[#8A685D] font-semibold mt-0.5">
+          Cocina un arrocito sueltecito y feliz en pocos pasos
+        </p>
+      </div>
+    </div>
+
+    <!-- Controles superiores: Sonido y Reiniciar -->
+    <div class="flex items-center gap-2">
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-label="Activar o desactivar sonidos"
+        class="btn-cute px-3.5 py-2 rounded-2xl bg-[#FFFDF9] border-2 border-[#EBD6BE] text-[#5A3E36] font-bold text-sm flex items-center gap-2"
+      >
+        <span id="soundIcon" class="text-base">🔊</span>
+        <span id="soundLabel" class="hidden sm:inline">Sonido ON</span>
+      </button>
+
+      <button
+        id="resetTopBtn"
+        type="button"
+        aria-label="Empezar de nuevo"
+        class="btn-cute px-3.5 py-2 rounded-2xl bg-[#FCE29C] border-2 border-[#E5C167] text-[#5A3E36] font-bold text-sm flex items-center gap-1.5"
+      >
+        <span>↺</span>
+        <span>Reiniciar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de pasos compacta -->
+  <section aria-label="Progreso de preparación" class="w-full max-w-5xl mb-2.5">
+    <div id="stepsBar" class="grid grid-cols-5 gap-1.5 sm:gap-2.5">
+      <!-- Generado/actualizado dinámicamente -->
+    </div>
+  </section>
+
+  <!-- Área principal: Escenario 2D + Controles interactivos -->
+  <main class="w-full max-w-5xl flex-1 flex flex-col gap-3">
+    <!-- Tarjeta del escenario Canvas 2D -->
+    <div class="card-pastel rounded-3xl p-2 sm:p-3 flex flex-col">
+      <!-- Mensaje guía amigable encima del canvas -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-2">
+        <div class="flex items-center gap-2">
+          <span id="stepBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#A8DFC9] text-[#2F5D4B]">
+            Paso 1 de 5
+          </span>
+          <p id="instructionText" class="text-sm sm:text-base font-bold text-[#5A3E36]">
+            Haz clic o arrastra la bolsita de arroz hacia la olla.
+          </p>
+        </div>
+        <!-- Indicador de estado compacto -->
+        <div id="miniStatusChips" class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[#6E4F45]">
+          <!-- Chips dinámicos de arroz, agua, sal y aceite -->
+        </div>
+      </div>
+
+      <!-- Contenedor responsivo del Canvas 2D -->
+      <div class="relative w-full h-[360px] sm:h-[420px] md:h-[450px] rounded-2xl overflow-hidden border-2 border-[#F0DEC6] bg-[#FFF7EA]">
+        <canvas id="kitchenCanvas"></canvas>
+
+        <!-- Barra de progreso flotante cuando está cocinando -->
+        <div
+          id="cookingHud"
+          class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 w-[90%] max-w-md bg-[#FFFDF9]/95 border-2 border-[#EBD5B9] rounded-2xl px-4 py-2.5 shadow-md"
+        >
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#5A3E36] mb-1.5">
+            <span id="cookingPhaseLabel">🔥 Calentando despacito...</span>
+            <span id="cookingPercentText">0%</span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-[#F3E5D2] overflow-hidden border border-[#E2CCB0]">
+            <div
+              id="cookingProgressBar"
+              class="h-full rounded-full transition-all duration-150"
+              style="width: 0%; background: linear-gradient(90deg, #F6B89E 0%, #FCE29C 55%, #A8DFC9 100%);"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Notificación suave dentro del escenario (sin alert) -->
+        <div
+          id="toastMessage"
+          class="pointer-events-none opacity-0 transition-opacity duration-300 absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#5A3E36] text-[#FFFDF9] text-xs sm:text-sm font-bold shadow-md whitespace-nowrap"
+        >
+          ¡Listo!
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel inferior de acciones rápidas y accesibles -->
+    <div id="actionPanel" class="card-pastel rounded-3xl p-3 sm:p-4">
+      <!-- Paso 1: Arroz -->
+      <div id="controls-step-1" class="step-controls flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#7A5B51] font-semibold">
+          🌾 Arrastra la <strong>bolsa de arroz</strong> a la olla o pulsa el botón para verter una taza cute.
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="addRiceBtn"
+            type="button"
+            class="btn-cute px-4 py-2.5 rounded-2xl bg-[#FCE29C] border-2 border-[#E3BE62] text-[#5A3E36] font-cute font-semibold text-sm sm:text-base flex items-center gap-2"
+          >
+            <span>🌾</span>
+            <span>Echar arroz</span>
+          </button>
+          <button
+            id="nextAfterRiceBtn"
+            type="button"
+            disabled
+            class="btn-cute px-4 py-2.5 rounded-2xl bg-[#A8DFC9] border-2 border-[#6BB89A] text-[#285242] font-cute font-semibold text-sm sm:text-base flex items-center gap-1.5"
+          >
+            <span>Siguiente: Agua</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 2: Agua -->
+      <div id="controls-step-2" class="step-controls hidden flex flex-wrap items-center justify-between gap-3">
+        <div class="flex-1 min-w-[210px]">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#5A3E36] mb-1">
+            <span>💧 Nivel de agua ideal</span>
+            <span id="waterLevelLabel">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-[#EFE0CC] overflow-hidden border border-[#DFC7A8]">
+            <div
+              id="waterMeterFill"
+              class="h-full rounded-full transition-all duration-150 bg-[#8ECAE6]"
+              style="width: 0%;"
+            ></div>
+          </div>
+          <p class="text-[11px] sm:text-xs text-[#8A685D] font-semibold mt-1">
+            Arrastra la jarra sobre la olla o mantén pulsado / haz clic en "Echar agua" hasta llegar al nivel ideal (75%–100%).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="pourWaterBtn"
+            type="button"
+            class="btn-cute px-4 py-2.5 rounded-2xl bg-[#CBEAF7] border-2 border-[#7FBAD6] text-[#2B5469] font-cute font-semibold text-sm sm:text-base flex items-center gap-2"
+          >
+            <span>🫗</span>
+            <span>Echar agua</span>
+          </button>
+          <button
+            id="nextAfterWaterBtn"
+            type="button"
+            disabled
+            class="btn-cute px-4 py-2.5 rounded-2xl bg-[#A8DFC9] border-2 border-[#6BB89A] text-[#285242] font-cute font-semibold text-sm sm:text-base flex items-center gap-1.5"
+          >
+            <span>Siguiente: Condimentos</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 3: Sal y Aceite (opcionales / rápidos) -->
+      <div id="controls-step-3" class="step-controls hidden flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#7A5B51] font-semibold">
+          🧂 Añade una pizquita de <strong>sal</strong> y/o un chorrito de <strong>aceite</strong> (opcional), ¡o pasa directo a tapar!
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="addSaltBtn"
+            type="button"
+            class="btn-cute px-3.5 py-2.5 rounded-2xl bg-[#FFFDF9] border-2 border-[#DFC9AE] text-[#5A3E36] font-cute font-semibold text-sm flex items-center gap-1.5"
+          >
+            <span>🧂</span>
+            <span id="saltBtnText">Echar sal</span>
+          </button>
+          <button
+            id="addOilBtn"
+            type="button"
+            class="btn-cute px-3.5 py-2.5 rounded-2xl bg-[#FCE29C] border-2 border-[#E3BE62] text-[#5A3E36] font-cute font-semibold text-sm flex items-center gap-1.5"
+          >
+            <span>🫒</span>
+            <span id="oilBtnText">Chorrito aceite</span>
+          </button>
+          <button
+            id="startCookBtn"
+            type="button"
+            class="btn-cute px-4 py-2.5 rounded-2xl bg-[#F6B89E] border-2 border-[#D98A6C] text-[#5A3E36] font-cute font-semibold text-sm sm:text-base flex items-center gap-2"
+          >
+            <span>🍲</span>
+            <span>Tapar y ¡Cocinar!</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 4: Cocinando -->
+      <div id="controls-step-4" class="step-controls hidden flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#7A5B51] font-semibold">
+          ✨ La ollita está cocinando con cariño... ¡puedes darle un toquecito de ánimo a su carita!
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="cheerCookBtn"
+            type="button"
+            class="btn-cute px-4 py-2.5 rounded-2xl bg-[#FCE29C] border-2 border-[#E3BE62] text-[#5A3E36] font-cute font-semibold text-sm flex items-center gap-1.5"
+          >
+            <span>💛</span>
+            <span>Dar cariño</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 5: Destapar, revolver y servir -->
+      <div id="controls-step-5" class="step-controls hidden flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#7A5B51] font-semibold">
+          🎉 ¡Arrocito listo! Destapa, revuelve suavemente con la cuchara de palo y sírvelo en su bol.
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="uncoverBtn"
+            type="button"
+            class="btn-cute px-3.5 py-2.5 rounded-2xl bg-[#FCE29C] border-2 border-[#E3BE62] text-[#5A3E36] font-cute font-semibold text-sm flex items-center gap-1.5"
+          >
+            <span>👒</span>
+            <span id="uncoverBtnText">Destapar</span>
+          </button>
+          <button
+            id="stirBtn"
+            type="button"
+            disabled
+            class="btn-cute px-3.5 py-2.5 rounded-2xl bg-[#F6B89E] border-2 border-[#D98A6C] text-[#5A3E36] font-cute font-semibold text-sm flex items-center gap-1.5"
+          >
+            <span>🥄</span>
+            <span id="stirBtnText">Revolver suave (0/3)</span>
+          </button>
+          <button
+            id="serveBtn"
+            type="button"
+            disabled
+            class="btn-cute px-4 py-2.5 rounded-2xl bg-[#A8DFC9] border-2 border-[#6BB89A] text-[#285242] font-cute font-semibold text-sm sm:text-base flex items-center gap-1.5"
+          >
+            <span>🍚</span>
+            <span id="serveBtnText">Servir en bol</span>
+          </button>
+          <button
+            id="makeAnotherBtn"
+            type="button"
+            class="hidden btn-cute px-4 py-2.5 rounded-2xl bg-[#F6B89E] border-2 border-[#D98A6C] text-[#5A3E36] font-cute font-semibold text-sm sm:text-base flex items-center gap-1.5"
+          >
+            <span>✨</span>
+            <span>Hacer otro arrocito</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pie de página discreto -->
+  <footer class="w-full max-w-5xl text-center text-[11px] text-[#9A7A6F] font-semibold mt-2">
+    Hecho con cariño pastel • Arrastra o haz clic en los utensilios para cocinar paso a paso
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * ARROZ QUEMADO - JUEGO / APP 2D INTERACTIVO
+     * Arquitectura:
+     * 1. SoundEngine (Web Audio API): Sonidos sintéticos suaves sin archivos externos.
+     * 2. Estado del juego (gameState): 5 pasos claros, niveles, animaciones y partículas.
+     * 3. Escenario Canvas 2D: Mesada pastel, arrocera con carita expresiva, bolsa de arroz,
+     *    jarra de agua con indicador, salero, aceitera, cuchara de palo y bol final.
+     * 4. Interacción híbrida: Soporta clic, pulsación continua y arrastre (pointer events).
+     * ============================================================================
+     */
+
+    // -----------------------------
+    // 1. MOTOR DE SONIDO SUAVE (WEB AUDIO API)
+    // -----------------------------
+    class SoftSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.lastBubbleTime = 0;
+        this.lastPourTime = 0;
+      }
+
+      ensureContext() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        if (this.enabled) {
+          this.ensureContext();
+          this.playPop(580, 0.08);
+        }
+        return this.enabled;
+      }
+
+      // Sonido tipo burbuja / clic amable
+      playPop(freq = 520, duration = 0.09, volume = 0.09) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + duration);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      // Granitos de arroz cayendo suavemente
+      playRicePour() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (now - this.lastPourTime < 0.085) return;
+        this.lastPourTime = now;
+
+        // Pequeño ruido filtrado muy suave
+        const bufferSize = Math.floor(ctx.sampleRate * 0.05);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1600 + Math.random() * 600, now);
+        filter.Q.setValueAtTime(2.5, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        noise.start(now);
+      }
+
+      // Chorrito de agua suave
+      playWaterPour() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (now - this.lastPourTime < 0.09) return;
+        this.lastPourTime = now;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const baseFreq = 320 + Math.random() * 140;
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.22, now + 0.08);
+
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.09);
+      }
+
+      // Pizca de sal o aceite
+      playSprinkle(isOil = false) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const notes = isOil ? [390, 490] : [740, 880, 990];
+        notes.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.045);
+          gain.gain.setValueAtTime(0.05, now + idx * 0.045);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.045);
+          osc.stop(now + idx * 0.045 + 0.08);
+        });
+      }
+
+      // Burbujita suave durante la cocción
+      playBubble() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (now - this.lastBubbleTime < 0.24) return;
+        this.lastBubbleTime = now;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const f0 = 240 + Math.random() * 130;
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f0, now);
+        osc.frequency.exponentialRampToValueAtTime(f0 * 1.9, now + 0.09);
+
+        gain.gain.setValueAtTime(0.032, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      }
+
+      // Campanita dulce al terminar la cocción o servir
+      playChime() {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const chord = [523.25, 659.25, 783.99, 1046.5]; // Do5, Mi5, Sol5, Do6
+
+        chord.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = now + i * 0.09;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(0.08, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.58);
+        });
+      }
+    }
+
+    const sound = new SoftSoundEngine();
+
+    // -----------------------------
+    // 2. ESTADO DEL JUEGO Y CONSTANTES
+    // -----------------------------
+    const STEP_INFO = [
+      { id: 1, title: '1. Arroz', short: 'Arroz' },
+      { id: 2, title: '2. Agua', short: 'Agua' },
+      { id: 3, title: '3. Sal/Aceite', short: 'Sazón' },
+      { id: 4, title: '4. Cocinar', short: 'Cocinar' },
+      { id: 5, title: '5. Servir', short: 'Servir' }
+    ];
+
+    const state = {
+      step: 1, // 1: arroz, 2: agua, 3: sal/aceite, 4: cocinando, 5: listo/servir
+      riceAmount: 0,      // 0 a 100
+      waterAmount: 0,     // 0 a 100 (ideal entre 75 y 100)
+      hasSalt: false,
+      hasOil: false,
+      cookProgress: 0,    // 0 a 100
+      isLidOn: false,
+      stirCount: 0,       // 0 a 3
+      stirAnim: 0,        // 0 a 1 para movimiento suave de cuchara
+      isServed: false,
+      serveAnim: 0,       // 0 a 1 para aparición del bol
+      potBounce: 0,       // rebote suave al recibir ingredientes
+      potHappyTimer: 0,   // expresión extra feliz al recibir cariño o ingredientes
+      time: 0,
+
+      // Interacción de arrastre y pulsación continua
+      draggingItem: null, // 'riceBag' | 'waterJug' | 'spoon' | null
+      dragPos: { x: 0, y: 0 },
+      isPouringWaterBtn: false,
+      isPouringWaterDrag: false,
+      isPouringRiceDrag: false,
+
+      // Partículas: granitos de arroz, gotas de agua, pizcas, burbujas, vapor, corazones
+      particles: [],
+      bubbles: [],
+      steamPuffs: [],
+
+      // Layout calculado dinámicamente según el tamaño del canvas
+      layout: {
+        width: 800,
+        height: 420,
+        counterY: 325,
+        pot: { x: 400, y: 265, w: 170, h: 112 },
+        riceBag: { x: 135, y: 250, w: 86, h: 102, homeX: 135, homeY: 250 },
+        waterJug: { x: 665, y: 245, w: 92, h: 105, homeX: 665, homeY: 245 },
+        saltShaker: { x: 120, y: 278, w: 46, h: 64 },
+        oilBottle: { x: 205, y: 266, w: 50, h: 78 },
+        spoon: { x: 665, y: 250, w: 42, h: 115, homeX: 665, homeY: 250 },
+        bowl: { x: 665, y: 282, w: 118, h: 74 }
+      }
+    };
+
+    // -----------------------------
+    // 3. REFERENCIAS DOM
+    // -----------------------------
+    const canvas = document.getElementById('kitchenCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const stepsBar = document.getElementById('stepsBar');
+    const stepBadge = document.getElementById('stepBadge');
+    const instructionText = document.getElementById('instructionText');
+    const miniStatusChips = document.getElementById('miniStatusChips');
+
+    const cookingHud = document.getElementById('cookingHud');
+    const cookingPhaseLabel = document.getElementById('cookingPhaseLabel');
+    const cookingPercentText = document.getElementById('cookingPercentText');
+    const cookingProgressBar = document.getElementById('cookingProgressBar');
+    const toastMessage = document.getElementById('toastMessage');
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundLabel = document.getElementById('soundLabel');
+    const resetTopBtn = document.getElementById('resetTopBtn');
+
+    // Controles por paso
+    const addRiceBtn = document.getElementById('addRiceBtn');
+    const nextAfterRiceBtn = document.getElementById('nextAfterRiceBtn');
+
+    const waterLevelLabel = document.getElementById('waterLevelLabel');
+    const waterMeterFill = document.getElementById('waterMeterFill');
+    const pourWaterBtn = document.getElementById('pourWaterBtn');
+    const nextAfterWaterBtn = document.getElementById('nextAfterWaterBtn');
+
+    const addSaltBtn = document.getElementById('addSaltBtn');
+    const saltBtnText = document.getElementById('saltBtnText');
+    const addOilBtn = document.getElementById('addOilBtn');
+    const oilBtnText = document.getElementById('oilBtnText');
+    const startCookBtn = document.getElementById('startCookBtn');
+
+    const cheerCookBtn = document.getElementById('cheerCookBtn');
+
+    const uncoverBtn = document.getElementById('uncoverBtn');
+    const uncoverBtnText = document.getElementById('uncoverBtnText');
+    const stirBtn = document.getElementById('stirBtn');
+    const stirBtnText = document.getElementById('stirBtnText');
+    const serveBtn = document.getElementById('serveBtn');
+    const serveBtnText = document.getElementById('serveBtnText');
+    const makeAnotherBtn = document.getElementById('makeAnotherBtn');
+
+    let toastTimeout = null;
+    function showToast(text) {
+      toastMessage.textContent = text;
+      toastMessage.classList.remove('opacity-0');
+      toastMessage.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastMessage.classList.remove('opacity-100');
+        toastMessage.classList.add('opacity-0');
+      }, 1700);
+    }
+
+    // -----------------------------
+    // 4. ACTUALIZACIÓN DE UI Y PASOS
+    // -----------------------------
+    function renderStepsBar() {
+      stepsBar.innerHTML = '';
+      STEP_INFO.forEach((s) => {
+        const isCurrent = state.step === s.id;
+        const isDone = state.step > s.id || (s.id === 5 && state.isServed);
+
+        const el = document.createElement('div');
+        el.className = [
+          'rounded-2xl px-2 py-1.5 sm:px-3 sm:py-2 border-2 text-center transition-all duration-200 flex items-center justify-center gap-1.5',
+          isCurrent
+            ? 'bg-[#FCE29C] border-[#E0B95B] text-[#5A3E36] font-bold shadow-sm scale-[1.01]'
+            : isDone
+              ? 'bg-[#D8F2E7] border-[#8AC9B0] text-[#2B5947] font-bold'
+              : 'bg-[#FFFDF9]/75 border-[#EEDBC3] text-[#9A7A6F] font-semibold'
+        ].join(' ');
+
+        el.innerHTML = `
+          <span class="text-xs sm:text-sm truncate">${isDone && !isCurrent ? '✓ ' : ''}${s.short}</span>
+        `;
+        stepsBar.appendChild(el);
+      });
+    }
+
+    function updateUI() {
+      renderStepsBar();
+
+      stepBadge.textContent = `Paso ${state.step} de 5`;
+
+      // Mostrar solo los controles del paso actual
+      document.querySelectorAll('.step-controls').forEach((panel, idx) => {
+        panel.classList.toggle('hidden', idx + 1 !== state.step);
+      });
+
+      // Chips de estado rápido
+      const chips = [];
+      if (state.riceAmount > 0) {
+        chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#FCE29C] text-[#5A3E36]">🌾 Arroz ${Math.round(state.riceAmount)}%</span>`);
+      }
+      if (state.waterAmount > 0) {
+        chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#CBEAF7] text-[#2A5368]">💧 Agua ${Math.round(state.waterAmount)}%</span>`);
+      }
+      if (state.hasSalt) {
+        chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#F5EFE6] border border-[#DFCBB2] text-[#5A3E36]">🧂 Sal</span>`);
+      }
+      if (state.hasOil) {
+        chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#FDE8A6] text-[#5A3E36]">🫒 Aceite</span>`);
+      }
+      miniStatusChips.innerHTML = chips.join('');
+
+      // Texto de instrucción por paso
+      if (state.step === 1) {
+        instructionText.textContent = state.riceAmount >= 50
+          ? '¡Qué buen arrocito! Puedes echar un poco más o pasar al agua.'
+          : 'Echa arroz a la olla (clic, botón o arrastra la bolsita).';
+        addRiceBtn.disabled = state.riceAmount >= 100;
+        nextAfterRiceBtn.disabled = state.riceAmount < 40;
+      } else if (state.step === 2) {
+        instructionText.textContent = state.waterAmount >= 75
+          ? '¡Nivel de agua perfecto! Ya puedes pasar a los condimentos.'
+          : 'Echa agua hasta el nivel ideal (75%–100%) usando la jarra o el botón.';
+        waterLevelLabel.textContent = `${Math.round(state.waterAmount)}%`;
+        waterMeterFill.style.width = `${Math.min(100, state.waterAmount)}%`;
+        waterMeterFill.style.backgroundColor = state.waterAmount >= 75 ? '#68B899' : '#8ECAE6';
+        pourWaterBtn.disabled = state.waterAmount >= 100;
+        nextAfterWaterBtn.disabled = state.waterAmount < 75;
+      } else if (state.step === 3) {
+        instructionText.textContent = 'Añade sal y/o un poquito de aceite si te gusta, o presiona "¡Cocinar!".';
+        saltBtnText.textContent = state.hasSalt ? 'Sal lista ✓' : 'Echar sal';
+        oilBtnText.textContent = state.hasOil ? 'Aceite listo ✓' : 'Chorrito aceite';
+        addSaltBtn.disabled = state.hasSalt;
+        addOilBtn.disabled = state.hasOil;
+      } else if (state.step === 4) {
+        instructionText.textContent = 'Tapamos la olla y cocinamos a fuego suave con burbujitas felices.';
+      } else if (state.step === 5) {
+        if (state.isServed) {
+          instructionText.textContent = '¡Ñam! Aquí tienes tu arrocito calientito y listo para disfrutar.';
+        } else if (!state.isLidOn) {
+          instructionText.textContent = state.stirCount >= 3
+            ? '¡Ya está bien revuelto y sueltecito! Sírvelo en el bol.'
+            : 'Revuelve suavemente con la cuchara de palo (clic o arrastra sobre la olla).';
+        } else {
+          instructionText.textContent = '¡Ding, ding! El arroz está listo. ¡Destapa para ver el vaporcito!';
+        }
+
+        uncoverBtnText.textContent = state.isLidOn ? 'Destapar' : 'Tapar';
+        uncoverBtn.disabled = state.isServed;
+
+        stirBtn.disabled = state.isLidOn || state.stirCount >= 3 || state.isServed;
+        stirBtnText.textContent = state.stirCount >= 3
+          ? 'Revuelto ✓'
+          : `Revolver suave (${state.stirCount}/3)`;
+
+        serveBtn.disabled = state.isLidOn || state.stirCount < 2 || state.isServed;
+        serveBtnText.textContent = state.isServed ? 'Servido ✓' : 'Servir en bol';
+        makeAnotherBtn.classList.toggle('hidden', !state.isServed);
+      }
+
+      cookingHud.classList.toggle('hidden', state.step !== 4);
+    }
+
+    function goToStep(newStep) {
+      state.step = newStep;
+      state.draggingItem = null;
+      state.isPouringWaterDrag = false;
+      state.isPouringRiceDrag = false;
+      state.isPouringWaterBtn = false;
+
+      if (newStep === 4) {
+        state.isLidOn = true;
+        state.cookProgress = 0;
+        sound.playPop(540, 0.12);
+        showToast('¡Tapita puesta! A cocinar con cariño');
+      } else if (newStep === 5) {
+        sound.playChime();
+        showToast('¡Arrocito cocido a la perfección!');
+      } else {
+        sound.playPop(620, 0.08);
+      }
+
+      updateUI();
+    }
+
+    // -----------------------------
+    // 5. ACCIONES DE INGREDIENTES Y COCINA
+    // -----------------------------
+    function pourRiceStep(amount = 25) {
+      if (state.step !== 1 || state.riceAmount >= 100) return;
+      const prev = state.riceAmount;
+      state.riceAmount = Math.min(100, state.riceAmount + amount);
+      if (state.riceAmount > prev) {
+        state.potBounce = 1;
+        state.potHappyTimer = 0.8;
+        sound.playRicePour();
+        spawnRiceParticles(8);
+        updateUI();
+      }
+    }
+
+    function pourWaterStep(amount = 16) {
+      if (state.step !== 2 || state.waterAmount >= 100) return;
+      const prev = state.waterAmount;
+      state.waterAmount = Math.min(100, state.waterAmount + amount);
+      if (state.waterAmount > prev) {
+        state.potHappyTimer = 0.6;
+        sound.playWaterPour();
+        spawnWaterParticles(6);
+        updateUI();
+      }
+    }
+
+    function applySalt() {
+      if (state.step !== 3 || state.hasSalt) return;
+      state.hasSalt = true;
+      state.potBounce = 0.8;
+      state.potHappyTimer = 1.0;
+      sound.playSprinkle(false);
+      spawnSparkleParticles(state.layout.pot.x, state.layout.pot.y - 45, '#FFFDF9', 10);
+      showToast('¡Una pizquita de sal!');
+      updateUI();
+    }
+
+    function applyOil() {
+      if (state.step !== 3 || state.hasOil) return;
+      state.hasOil = true;
+      state.potBounce = 0.8;
+      state.potHappyTimer = 1.0;
+      sound.playSprinkle(true);
+      spawnSparkleParticles(state.layout.pot.x, state.layout.pot.y - 45, '#F6C65B', 10);
+      showToast('¡Un chorrito de aceite suave!');
+      updateUI();
+    }
+
+    function toggleLid() {
+      if (state.step !== 5 || state.isServed) return;
+      state.isLidOn = !state.isLidOn;
+      state.potBounce = 0.7;
+      sound.playPop(state.isLidOn ? 460 : 680, 0.11);
+      if (!state.isLidOn) {
+        spawnSteamBurst(14);
+        showToast('¡Qué aroma tan rico!');
+      }
+      updateUI();
+    }
+
+    function stirRice() {
+      if (state.step !== 5 || state.isLidOn || state.isServed) return;
+      if (state.stirCount < 3) {
+        state.stirCount += 1;
+        state.stirAnim = 1;
+        state.potHappyTimer = 1.1;
+        sound.playPop(500 + state.stirCount * 75, 0.09);
+        spawnSteamBurst(6);
+        spawnHeartParticle(state.layout.pot.x + (Math.random() - 0.5) * 50, state.layout.pot.y - 55);
+        if (state.stirCount === 3) {
+          showToast('¡Sueltecito y listo para servir!');
+        }
+        updateUI();
+      }
+    }
+
+    function serveRice() {
+      if (state.step !== 5 || state.isLidOn || state.isServed) return;
+      state.isServed = true;
+      state.serveAnim = 0.01;
+      state.potHappyTimer = 2.0;
+      sound.playChime();
+      spawnSparkleParticles(state.layout.bowl.x, state.layout.bowl.y - 25, '#FCE29C', 16);
+      showToast('¡Servido con mucho amor!');
+      updateUI();
+    }
+
+    function resetGame() {
+      state.step = 1;
+      state.riceAmount = 0;
+      state.waterAmount = 0;
+      state.hasSalt = false;
+      state.hasOil = false;
+      state.cookProgress = 0;
+      state.isLidOn = false;
+      state.stirCount = 0;
+      state.stirAnim = 0;
+      state.isServed = false;
+      state.serveAnim = 0;
+      state.potBounce = 0;
+      state.potHappyTimer = 0;
+      state.draggingItem = null;
+      state.isPouringWaterBtn = false;
+      state.isPouringWaterDrag = false;
+      state.isPouringRiceDrag = false;
+      state.particles = [];
+      state.bubbles = [];
+      state.steamPuffs = [];
+
+      layoutUtensilsHome();
+      sound.playPop(480, 0.09);
+      showToast('¡Empezamos un nuevo arrocito!');
+      updateUI();
+    }
+
+    // -----------------------------
+    // 6. PARTÍCULAS Y EFECTOS VISUALES
+    // -----------------------------
+    function spawnRiceParticles(count = 6) {
+      const { pot, riceBag } = state.layout;
+      const originX = state.draggingItem === 'riceBag' ? state.dragPos.x + 28 : pot.x - 10;
+      const originY = state.draggingItem === 'riceBag' ? state.dragPos.y - 10 : pot.y - 95;
+
+      for (let i = 0; i < count; i++) {
+        state.particles.push({
+          type: 'rice',
+          x: originX + (Math.random() - 0.5) * 22,
+          y: originY + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 45 + 15,
+          vy: 60 + Math.random() * 80,
+          rot: Math.random() * Math.PI,
+          vRot: (Math.random() - 0.5) * 6,
+          life: 1,
+          decay: 1.3 + Math.random() * 0.5
+        });
+      }
+    }
+
+    function spawnWaterParticles(count = 5) {
+      const { pot } = state.layout;
+      const originX = state.draggingItem === 'waterJug' ? state.dragPos.x - 24 : pot.x + 12;
+      const originY = state.draggingItem === 'waterJug' ? state.dragPos.y - 12 : pot.y - 95;
+
+      for (let i = 0; i < count; i++) {
+        state.particles.push({
+          type: 'water',
+          x: originX + (Math.random() - 0.5) * 16,
+          y: originY + Math.random() * 10,
+          vx: (Math.random() - 0.5) * 30 - 10,
+          vy: 90 + Math.random() * 90,
+          r: 3.5 + Math.random() * 2.5,
+          life: 1,
+          decay: 1.4 + Math.random() * 0.4
+        });
+      }
+    }
+
+    function spawnSparkleParticles(x, y, color = '#FCE29C', count = 10) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const speed = 35 + Math.random() * 65;
+        state.particles.push({
+          type: 'sparkle',
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 25,
+          color,
+          size: 3.5 + Math.random() * 3,
+          life: 1,
+          decay: 1.5 + Math.random() * 0.5
+        });
+      }
+    }
+
+    function spawnHeartParticle(x, y) {
+      state.particles.push({
+        type: 'heart',
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 24,
+        vy: -42 - Math.random() * 20,
+        size: 11 + Math.random() * 4,
+        life: 1,
+        decay: 1.15
+      });
+    }
+
+    function spawnSteamBurst(count = 6) {
+      const { pot } = state.layout;
+      for (let i = 0; i < count; i++) {
+        state.steamPuffs.push({
+          x: pot.x + (Math.random() - 0.5) * 95,
+          y: pot.y - 52 - Math.random() * 14,
+          vx: (Math.random() - 0.5) * 18,
+          vy: -28 - Math.random() * 26,
+          r: 10 + Math.random() * 10,
+          life: 1,
+          decay: 0.55 + Math.random() * 0.35
+        });
+      }
+    }
+
+    function updateParticles(dt) {
+      // Partículas de ingredientes y efectos
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.type === 'rice' || p.type === 'water') {
+          p.vy += 240 * dt; // gravedad suave
+        }
+        if (p.rot !== undefined) {
+          p.rot += p.vRot * dt;
+        }
+        p.life -= p.decay * dt;
+        if (p.life <= 0) {
+          state.particles.splice(i, 1);
+        }
+      }
+
+      // Burbujitas suaves dentro de la olla durante cocción
+      if (state.step === 4 && Math.random() < dt * 9) {
+        const { pot } = state.layout;
+        state.bubbles.push({
+          x: pot.x + (Math.random() - 0.5) * (pot.w - 46),
+          y: pot.y - 12,
+          r: 2.5 + Math.random() * 3.5,
+          vy: 18 + Math.random() * 18,
+          wobble: Math.random() * Math.PI * 2,
+          life: 1,
+          decay: 0.9 + Math.random() * 0.5
+        });
+        sound.playBubble();
+      }
+
+      for (let i = state.bubbles.length - 1; i >= 0; i--) {
+        const b = state.bubbles[i];
+        b.y -= b.vy * dt;
+        b.wobble += 6 * dt;
+        b.x += Math.sin(b.wobble) * 10 * dt;
+        b.life -= b.decay * dt;
+        if (b.life <= 0 || b.y < state.layout.pot.y - 46) {
+          state.bubbles.splice(i, 1);
+        }
+      }
+
+      // Vaporcito cute
+      if ((state.step === 4 || (state.step === 5 && !state.isLidOn)) && Math.random() < dt * 4.5) {
+        spawnSteamBurst(1);
+      }
+
+      for (let i = state.steamPuffs.length - 1; i >= 0; i--) {
+        const s = state.steamPuffs[i];
+        s.x += s.vx * dt + Math.sin(state.time * 2 + i) * 8 * dt;
+        s.y += s.vy * dt;
+        s.r += 7 * dt;
+        s.life -= s.decay * dt;
+        if (s.life <= 0) {
+          state.steamPuffs.splice(i, 1);
+        }
+      }
+    }
+
+    // -----------------------------
+    // 7. BUCLE PRINCIPAL DE ACTUALIZACIÓN
+    // -----------------------------
+    function update(dt) {
+      state.time += dt;
+
+      // Rebote suave de la olla y expresión feliz
+      if (state.potBounce > 0) {
+        state.potBounce = Math.max(0, state.potBounce - dt * 4.5);
+      }
+      if (state.potHappyTimer > 0) {
+        state.potHappyTimer = Math.max(0, state.potHappyTimer - dt);
+      }
+
+      // Animación de revolver
+      if (state.stirAnim > 0) {
+        state.stirAnim = Math.max(0, state.stirAnim - dt * 2.2);
+      }
+
+      // Animación de aparición del bol al servir
+      if (state.isServed && state.serveAnim < 1) {
+        state.serveAnim = Math.min(1, state.serveAnim + dt * 2.5);
+      }
+
+      // Vertido continuo desde el botón "Echar agua"
+      if (state.isPouringWaterBtn && state.step === 2) {
+        pourWaterStep(24 * dt);
+      }
+
+      // Vertido continuo al arrastrar la jarra de agua cerca de la olla
+      if (state.draggingItem === 'waterJug' && state.step === 2) {
+        const { pot } = state.layout;
+        const dist = Math.hypot(state.dragPos.x - pot.x, state.dragPos.y - (pot.y - 75));
+        state.isPouringWaterDrag = dist < 130 && state.waterAmount < 100;
+        if (state.isPouringWaterDrag) {
+          pourWaterStep(28 * dt);
+        }
+      } else {
+        state.isPouringWaterDrag = false;
+      }
+
+      // Vertido continuo al arrastrar la bolsa de arroz cerca de la olla
+      if (state.draggingItem === 'riceBag' && state.step === 1) {
+        const { pot } = state.layout;
+        const dist = Math.hypot(state.dragPos.x - pot.x, state.dragPos.y - (pot.y - 75));
+        state.isPouringRiceDrag = dist < 130 && state.riceAmount < 100;
+        if (state.isPouringRiceDrag) {
+          pourRiceStep(36 * dt);
+        }
+      } else {
+        state.isPouringRiceDrag = false;
+      }
+
+      // Progreso de cocción en Paso 4 (dura ~7.5 segundos para sentirse relajante y disfrutable)
+      if (state.step === 4) {
+        state.cookProgress = Math.min(100, state.cookProgress + dt * 13.5);
+        cookingProgressBar.style.width = `${state.cookProgress}%`;
+        cookingPercentText.textContent = `${Math.floor(state.cookProgress)}%`;
+
+        if (state.cookProgress < 35) {
+          cookingPhaseLabel.textContent = '🔥 Calentando el agüita...';
+        } else if (state.cookProgress < 75) {
+          cookingPhaseLabel.textContent = '🫧 Absorbiendo con burbujitas...';
+        } else {
+          cookingPhaseLabel.textContent = '✨ Reposando sueltecito...';
+        }
+
+        if (state.cookProgress >= 100) {
+          goToStep(5);
+        }
+      }
+
+      updateParticles(dt);
+    }
+
+    // -----------------------------
+    // 8. DIBUJO EN CANVAS 2D (ESTILO CUTE PASTEL)
+    // -----------------------------
+    function drawRoundedRect(x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function drawBackground() {
+      const { width, height, counterY } = state.layout;
+
+      // Pared pastel cálida con lunares suaves
+      ctx.fillStyle = '#FFF9F0';
+      ctx.fillRect(0, 0, width, counterY);
+
+      ctx.fillStyle = 'rgba(246, 184, 158, 0.14)';
+      const stepPattern = 56;
+      for (let gx = 28; gx < width; gx += stepPattern) {
+        for (let gy = 28; gy < counterY - 12; gy += stepPattern) {
+          ctx.beginPath();
+          ctx.arc(gx + ((gy / stepPattern) % 2) * 14, gy, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Pequeño estante superior decorativo en pantallas medianas/grandes
+      if (width >= 520) {
+        ctx.fillStyle = '#E8CCB0';
+        drawRoundedRect(width * 0.5 - 110, 26, 220, 12, 6);
+        ctx.fill();
+
+        // Plantita cute en el estante
+        const px = width * 0.5 - 70;
+        ctx.fillStyle = '#F6B89E';
+        drawRoundedRect(px - 12, 10, 24, 17, 5);
+        ctx.fill();
+        ctx.fillStyle = '#7CC4A7';
+        ctx.beginPath();
+        ctx.ellipse(px - 5, 6, 7, 4, -0.5, 0, Math.PI * 2);
+        ctx.ellipse(px + 5, 6, 7, 4, 0.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pequeño tarro de azúcar en el estante
+        ctx.fillStyle = '#FFFDF9';
+        ctx.strokeStyle = '#C9A98A';
+        ctx.lineWidth = 2;
+        drawRoundedRect(px + 125, 6, 24, 20, 5);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Mesada de madera cálida
+      const woodGrad = ctx.createLinearGradient(0, counterY, 0, height);
+      woodGrad.addColorStop(0, '#EED2B3');
+      woodGrad.addColorStop(0.18, '#DFBA93');
+      woodGrad.addColorStop(1, '#CFA377');
+      ctx.fillStyle = woodGrad;
+      ctx.fillRect(0, counterY, width, height - counterY);
+
+      // Borde superior de la mesada
+      ctx.fillStyle = '#F7E5CE';
+      ctx.fillRect(0, counterY, width, 6);
+      ctx.strokeStyle = '#B98C62';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, counterY + 6);
+      ctx.lineTo(width, counterY + 6);
+      ctx.stroke();
+
+      // Parrilla / hornilla suave bajo la olla
+      const { pot } = state.layout;
+      ctx.fillStyle = '#C99E74';
+      ctx.beginPath();
+      ctx.ellipse(pot.x, counterY + 12, pot.w * 0.52, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Calor suave cuando está cocinando
+      if (state.step === 4) {
+        const glow = ctx.createRadialGradient(pot.x, counterY + 10, 6, pot.x, counterY + 10, 85);
+        glow.addColorStop(0, 'rgba(246, 152, 106, 0.55)');
+        glow.addColorStop(0.6, 'rgba(252, 226, 156, 0.25)');
+        glow.addColorStop(1, 'rgba(252, 226, 156, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(pot.x, counterY + 10, 85, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawPotFace(cx, cy, happyBoost = false) {
+      // Mejillas rosadas suaves
+      ctx.fillStyle = 'rgba(232, 127, 106, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(cx - 28, cy + 7, 7.5, 4.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + 28, cy + 7, 7.5, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#5A3E36';
+      ctx.fillStyle = '#5A3E36';
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+
+      if (happyBoost || state.step === 4 || state.step === 5) {
+        // Ojitos felices arqueados (^ ^)
+        ctx.beginPath();
+        ctx.arc(cx - 17, cy, 5.5, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx + 17, cy, 5.5, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+      } else {
+        // Ojitos redondos con brillo
+        ctx.beginPath();
+        ctx.arc(cx - 17, cy - 1, 4.2, 0, Math.PI * 2);
+        ctx.arc(cx + 17, cy - 1, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFDF9';
+        ctx.beginPath();
+        ctx.arc(cx - 18.4, cy - 2.5, 1.5, 0, Math.PI * 2);
+        ctx.arc(cx + 15.6, cy - 2.5, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Sonrisa tierna
+      ctx.strokeStyle = '#5A3E36';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      if (state.step === 4) {
+        // Boca abierta contenta cocinando
+        ctx.fillStyle = '#E88C7A';
+        ctx.arc(cx, cy + 5, 6.5, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.arc(cx, cy + 4, 7.5, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      }
+    }
+
+    function drawPot() {
+      const { pot } = state.layout;
+      const bounceOffset = Math.sin(state.potBounce * Math.PI) * -8;
+      const cx = pot.x;
+      const cy = pot.y + bounceOffset;
+      const w = pot.w;
+      const h = pot.h;
+      const left = cx - w / 2;
+      const top = cy - h / 2;
+
+      // Sombra suave bajo la olla
+      ctx.fillStyle = 'rgba(90, 62, 54, 0.14)';
+      ctx.beginPath();
+      ctx.ellipse(cx, pot.y + h / 2 + 4, w * 0.54, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Asas laterales de la olla
+      ctx.fillStyle = '#E89D82';
+      ctx.strokeStyle = '#5A3E36';
+      ctx.lineWidth = 2.6;
+      drawRoundedRect(left - 16, top + 18, 18, 14, 7);
+      ctx.fill();
+      ctx.stroke();
+
+      drawRoundedRect(left + w - 2, top + 18, 18, 14, 7);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cuerpo de la olla pastel durazno
+      const potGrad = ctx.createLinearGradient(left, top, left + w, top + h);
+      potGrad.addColorStop(0, '#FAD0BD');
+      potGrad.addColorStop(0.55, '#F6B89E');
+      potGrad.addColorStop(1, '#E59B7E');
+      ctx.fillStyle = potGrad;
+      drawRoundedRect(left, top, w, h, 24);
+      ctx.fill();
+      ctx.strokeStyle = '#5A3E36';
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+
+      // Interior oscuro/cálido de la olla en la parte superior
+      ctx.fillStyle = '#7D5B50';
+      drawRoundedRect(left + 8, top + 4, w - 16, 22, 11);
+      ctx.fill();
+
+      // Contenido interior (si no está servida y no tiene tapa)
+      if (!state.isServed && !state.isLidOn) {
+        const innerLeft = left + 12;
+        const innerWidth = w - 24;
+        const innerBottom = top + 24;
+
+        // Agua dentro de la olla
+        if (state.waterAmount > 0) {
+          const waterH = Math.min(18, (state.waterAmount / 100) * 16 + 3);
+          ctx.fillStyle = state.step === 4 ? 'rgba(168, 223, 201, 0.72)' : 'rgba(155, 214, 240, 0.72)';
+          drawRoundedRect(innerLeft, innerBottom - waterH + 2, innerWidth, waterH, 7);
+          ctx.fill();
+        }
+
+        // Arroz dentro de la olla
+        if (state.riceAmount > 0) {
+          const riceH = Math.min(15, (state.riceAmount / 100) * 13 + 3);
+          ctx.fillStyle = state.step >= 4 ? '#FFFDF8' : '#FBF3E4';
+          drawRoundedRect(innerLeft + 4, innerBottom - riceH + 4, innerWidth - 8, riceH, 7);
+          ctx.fill();
+
+          // Pequeños granitos dibujados
+          ctx.fillStyle = state.step >= 4 ? '#FFFFFF' : '#EBD9B7';
+          const grains = Math.min(14, Math.floor(state.riceAmount / 7) + 2);
+          for (let g = 0; g < grains; g++) {
+            const gx = innerLeft + 12 + ((g * 19) % Math.max(20, innerWidth - 24));
+            const gy = innerBottom - 2 + ((g * 7) % 5);
+            ctx.beginPath();
+            ctx.ellipse(gx, gy, 3.2, 1.6, (g % 3 - 1) * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Gotita brillante de aceite si se añadió
+        if (state.hasOil && state.step < 4) {
+          ctx.fillStyle = 'rgba(247, 204, 87, 0.85)';
+          ctx.beginPath();
+          ctx.ellipse(cx + 18, innerBottom - 3, 7, 2.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (state.isServed && !state.isLidOn) {
+        // Fondo limpio cuando el arrocito ya pasó al bol
+        ctx.fillStyle = '#9C7A6E';
+        drawRoundedRect(left + 12, top + 14, w - 24, 10, 6);
+        ctx.fill();
+      }
+
+      // Burbujitas dentro de la olla
+      state.bubbles.forEach((b) => {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Carita cute de la olla
+      drawPotFace(cx, top + h * 0.62, state.potHappyTimer > 0);
+
+      // Tapa cute con perilla cuando está tapada
+      if (state.isLidOn) {
+        const lidY = top - 10;
+        ctx.fillStyle = '#A8DFC9';
+        ctx.strokeStyle = '#5A3E36';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(cx, lidY + 12, w * 0.48, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Franja inferior de la tapa
+        drawRoundedRect(left + 4, lidY + 8, w - 8, 9, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        // Perilla superior en forma de corazón/botón mantequilla
+        ctx.fillStyle = '#FCE29C';
+        ctx.beginPath();
+        ctx.arc(cx, lidY - 4, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    function drawRiceBag() {
+      if (state.step !== 1) return;
+      const { riceBag } = state.layout;
+      const isDragging = state.draggingItem === 'riceBag';
+      const x = isDragging ? state.dragPos.x : riceBag.x;
+      const y = isDragging ? state.dragPos.y : riceBag.y;
+      const tilt = state.isPouringRiceDrag ? 0.55 : isDragging ? 0.12 : Math.sin(state.time * 2.5) * 0.025;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+
+      // Sombra
+      ctx.fillStyle = 'rgba(90, 62, 54, 0.13)';
+      ctx.beginPath();
+      ctx.ellipse(0, riceBag.h / 2 + 6, 36, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bolsa de arroz pastel crema + menta
+      ctx.fillStyle = '#FFFDF9';
+      ctx.strokeStyle = '#5A3E36';
+      ctx.lineWidth = 2.5;
+      drawRoundedRect(-riceBag.w / 2, -riceBag.h / 2, riceBag.w, riceBag.h, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // Banda menta en el centro de la bolsa
+      ctx.fillStyle = '#A8DFC9';
+      drawRoundedRect(-riceBag.w / 2 + 2, -14, riceBag.w - 4, 28, 4);
+      ctx.fill();
+
+      // Texto cute en la bolsa
+      ctx.fillStyle = '#5A3E36';
+      ctx.font = '700 12px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('ARROZ', 0, 0);
+
+      // Granitos decorativos arriba
+      ctx.fillStyle = '#EBD7B5';
+      ctx.beginPath();
+      ctx.ellipse(-12, -28, 5, 2.5, -0.4, 0, Math.PI * 2);
+      ctx.ellipse(10, -26, 5, 2.5, 0.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawWaterJug() {
+      if (state.step !== 2) return;
+      const { waterJug } = state.layout;
+      const isDragging = state.draggingItem === 'waterJug';
+      const x = isDragging ? state.dragPos.x : waterJug.x;
+      const y = isDragging ? state.dragPos.y : waterJug.y;
+      const tilt = state.isPouringWaterDrag ? -0.58 : isDragging ? -0.1 : Math.sin(state.time * 2.2 + 1) * 0.025;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+
+      // Sombra
+      ctx.fillStyle = 'rgba(90, 62, 54, 0.13)';
+      ctx.beginPath();
+      ctx.ellipse(0, waterJug.h / 2 + 6, 38, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Asa derecha de la jarra
+      ctx.strokeStyle = '#5A3E36';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(28, 2, 16, -Math.PI * 0.4, Math.PI * 0.4);
+      ctx.stroke();
+
+      // Pico vertedor izquierdo
+      ctx.fillStyle = '#E6F5FC';
+      ctx.strokeStyle = '#5A3E36';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-28, -28);
+      ctx.lineTo(-44, -36);
+      ctx.lineTo(-32, -16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Cuerpo transparente pastel de la jarra
+      ctx.fillStyle = 'rgba(232, 247, 255, 0.9)';
+      drawRoundedRect(-32, -32, 64, 74, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // Agua dentro de la jarra
+      const fillRatio = Math.max(0.15, (100 - state.waterAmount * 0.7) / 100);
+      const waterH = 56 * fillRatio;
+      ctx.fillStyle = 'rgba(138, 204, 235, 0.75)';
+      drawRoundedRect(-29, 39 - waterH, 58, waterH, 10);
+      ctx.fill();
+
+      // Indicador visual de nivel sobre la jarra
+      ctx.fillStyle = '#2B5469';
+      ctx.font = '700 11px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('AGUA', 0, 14);
+
+      ctx.restore();
+    }
+
+    function drawCondiments() {
+      if (state.step !== 3) return;
+      const { saltShaker, oilBottle } = state.layout;
+
+      // Salero cute
+      if (!state.hasSalt) {
+        const sx = saltShaker.x;
+        const sy = saltShaker.y;
+        ctx.fillStyle = 'rgba(90, 62, 54, 0.12)';
+        ctx.beginPath();
+        ctx.ellipse(sx, sy + saltShaker.h / 2 + 5, 20, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFDF9';
+        ctx.strokeStyle = '#5A3E36';
+        ctx.lineWidth = 2.3;
+        drawRoundedRect(sx - 18, sy - 20, 36, 46, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Tapa del salero
+        ctx.fillStyle = '#A8DFC9';
+        drawRoundedRect(sx - 15, sy - 29, 30, 10, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#5A3E36';
+        ctx.font = '700 10px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SAL', sx, sy + 6);
+      }
+
+      // Aceitera cute
+      if (!state.hasOil) {
+        const ox = oilBottle.x;
+        const oy = oilBottle.y;
+        ctx.fillStyle = 'rgba(90, 62, 54, 0.12)';
+        ctx.beginPath();
+        ctx.ellipse(ox, oy + oilBottle.h / 2 + 5, 22, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FCE29C';
+        ctx.strokeStyle = '#5A3E36';
+        ctx.lineWidth = 2.3;
+        drawRoundedRect(ox - 19, oy - 18, 38, 52, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cuello y tapón
+        drawRoundedRect(ox - 8, oy - 30, 16, 13, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#5A3E36';
+        ctx.font = '700 10px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ACEITE', ox, oy + 11);
+      }
+    }
+
+    function drawSpoon() {
+      if (state.step !== 5 || state.isLidOn || state.isServed) return;
+      const { spoon, pot } = state.layout;
+      const isDragging = state.draggingItem === 'spoon';
+      const stirWave = Math.sin(state.stirAnim * Math.PI * 4) * 0.35;
+
+      const x = isDragging ? state.dragPos.x : (state.stirAnim > 0 ? pot.x + 28 : spoon.x);
+      const y = isDragging ? state.dragPos.y : (state.stirAnim > 0 ? pot.y - 42 : spoon.y);
+      const angle = isDragging ? -0.35 + stirWave : (state.stirAnim > 0 ? -0.45 + stirWave : -0.22);
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+
+      // Mango de madera cálida
+      ctx.fillStyle = '#D9A066';
+      ctx.strokeStyle = '#5A3E36';
+      ctx.lineWidth = 2.4;
+      drawRoundedRect(-5, -48, 10, 68, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cabeza ovalada de cuchara de palo
+      ctx.fillStyle = '#E5B27B';
+      ctx.beginPath();
+      ctx.ellipse(0, 26, 15, 20, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawServedBowl() {
+      if (state.step !== 5 || !state.isServed) return;
+      const { bowl } = state.layout;
+      const scale = 0.7 + 0.3 * state.serveAnim;
+      const bx = bowl.x;
+      const by = bowl.y + (1 - state.serveAnim) * 24;
+
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.scale(scale, scale);
+
+      // Sombra del bol
+      ctx.fillStyle = 'rgba(90, 62, 54, 0.14)';
+      ctx.beginPath();
+      ctx.ellipse(0, bowl.h / 2 + 5, 52, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Montoncito de arroz esponjoso encima del bol
+      ctx.fillStyle = '#FFFDF9';
+      ctx.strokeStyle = '#5A3E36';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, -14, 34, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Granitos tiernos en el montoncito
+      ctx.fillStyle = '#EBD8B7';
+      ctx.beginPath();
+      ctx.ellipse(-12, -26, 3.5, 1.8, -0.3, 0, Math.PI * 2);
+      ctx.ellipse(9, -27, 3.5, 1.8, 0.3, 0, Math.PI * 2);
+      ctx.ellipse(0, -33, 3.5, 1.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bol pastel menta suave
+      const bowlGrad = ctx.createLinearGradient(-55, -14, 55, 36);
+      bowlGrad.addColorStop(0, '#BCEAD7');
+      bowlGrad.addColorStop(1, '#8CCEB4');
+      ctx.fillStyle = bowlGrad;
+      ctx.beginPath();
+      ctx.moveTo(-54, -12);
+      ctx.lineTo(54, -12);
+      ctx.quadraticCurveTo(50, 34, 0, 34);
+      ctx.quadraticCurveTo(-50, 34, -54, -12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Carita feliz en el bol
+      ctx.fillStyle = '#5A3E36';
+      ctx.strokeStyle = '#5A3E36';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+
+      ctx.beginPath();
+      ctx.arc(-15, 6, 4.2, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(15, 6, 4.2, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 10, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // Mejillitas en el bol
+      ctx.fillStyle = 'rgba(232, 127, 106, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(-24, 11, 5.5, 3.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(24, 11, 5.5, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawParticles() {
+      // Vaporcito suave
+      state.steamPuffs.forEach((s) => {
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.life * 0.58})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Partículas de arroz, agua, brillos y corazones
+      state.particles.forEach((p) => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        if (p.type === 'rice') {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = '#FFFDF9';
+          ctx.strokeStyle = '#C9AF88';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 5.5, 2.7, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (p.type === 'water') {
+          ctx.fillStyle = '#8FD3F4';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.type === 'sparkle') {
+          ctx.translate(p.x, p.y);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.type === 'heart') {
+          ctx.translate(p.x, p.y);
+          const s = p.size * 0.08;
+          ctx.scale(s, s);
+          ctx.fillStyle = '#F28B82';
+          ctx.beginPath();
+          ctx.moveTo(0, 6);
+          ctx.bezierCurveTo(-12, -4, -12, -14, 0, -7);
+          ctx.bezierCurveTo(12, -14, 12, -4, 0, 6);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, state.layout.width, state.layout.height);
+      drawBackground();
+      drawCondiments();
+      drawPot();
+      drawServedBowl();
+      drawRiceBag();
+      drawWaterJug();
+      drawSpoon();
+      drawParticles();
+    }
+
+    // -----------------------------
+    // 9. RESPONSIVE CANVAS & LAYOUT
+    // -----------------------------
+    function layoutUtensilsHome() {
+      const { width, counterY } = state.layout;
+      const isNarrow = width < 540;
+
+      state.layout.pot = {
+        x: width * 0.5,
+        y: counterY - 52,
+        w: isNarrow ? 146 : 174,
+        h: isNarrow ? 98 : 112
+      };
+
+      state.layout.riceBag.homeX = isNarrow ? width * 0.17 : width * 0.18;
+      state.layout.riceBag.homeY = counterY - 52;
+      state.layout.riceBag.x = state.layout.riceBag.homeX;
+      state.layout.riceBag.y = state.layout.riceBag.homeY;
+
+      state.layout.waterJug.homeX = isNarrow ? width * 0.83 : width * 0.82;
+      state.layout.waterJug.homeY = counterY - 52;
+      state.layout.waterJug.x = state.layout.waterJug.homeX;
+      state.layout.waterJug.y = state.layout.waterJug.homeY;
+
+      state.layout.saltShaker = {
+        x: isNarrow ? width * 0.14 : width * 0.16,
+        y: counterY - 34,
+        w: 44,
+        h: 62
+      };
+
+      state.layout.oilBottle = {
+        x: isNarrow ? width * 0.25 : width * 0.25,
+        y: counterY - 41,
+        w: 48,
+        h: 76
+      };
+
+      state.layout.spoon.homeX = isNarrow ? width * 0.83 : width * 0.81;
+      state.layout.spoon.homeY = counterY - 55;
+      state.layout.spoon.x = state.layout.spoon.homeX;
+      state.layout.spoon.y = state.layout.spoon.homeY;
+
+      state.layout.bowl = {
+        x: isNarrow ? width * 0.82 : width * 0.81,
+        y: counterY - 34,
+        w: 112,
+        h: 70
+      };
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, rect.width);
+      const h = Math.max(280, rect.height);
+
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      state.layout.width = w;
+      state.layout.height = h;
+      state.layout.counterY = Math.round(h * 0.78);
+
+      layoutUtensilsHome();
+      render();
+    }
+
+    // -----------------------------
+    // 10. EVENTOS DE PUNTERO (CLIC + ARRASTRE) Y BOTONES
+    // -----------------------------
+    function getCanvasPoint(evt) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: evt.clientX - rect.left,
+        y: evt.clientY - rect.top
+      };
+    }
+
+    function hitTest(px, py, box, pad = 16) {
+      return (
+        px >= box.x - box.w / 2 - pad &&
+        px <= box.x + box.w / 2 + pad &&
+        py >= box.y - box.h / 2 - pad &&
+        py <= box.y + box.h / 2 + pad
+      );
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const pt = getCanvasPoint(e);
+      sound.ensureContext();
+
+      if (state.step === 1 && hitTest(pt.x, pt.y, state.layout.riceBag, 22)) {
+        state.draggingItem = 'riceBag';
+        state.dragPos = { ...pt };
+        canvas.setPointerCapture(e.pointerId);
+        return;
+      }
+
+      if (state.step === 2 && hitTest(pt.x, pt.y, state.layout.waterJug, 22)) {
+        state.draggingItem = 'waterJug';
+        state.dragPos = { ...pt };
+        canvas.setPointerCapture(e.pointerId);
+        return;
+      }
+
+      if (state.step === 3) {
+        if (!state.hasSalt && hitTest(pt.x, pt.y, state.layout.saltShaker, 16)) {
+          applySalt();
+          return;
+        }
+        if (!state.hasOil && hitTest(pt.x, pt.y, state.layout.oilBottle, 16)) {
+          applyOil();
+          return;
+        }
+      }
+
+      if (state.step === 4 && hitTest(pt.x, pt.y, state.layout.pot, 20)) {
+        state.potBounce = 0.75;
+        state.potHappyTimer = 1.2;
+        sound.playPop(660, 0.08);
+        spawnHeartParticle(state.layout.pot.x, state.layout.pot.y - 65);
+        return;
+      }
+
+      if (state.step === 5 && !state.isServed) {
+        if (!state.isLidOn && hitTest(pt.x, pt.y, state.layout.spoon, 22)) {
+          state.draggingItem = 'spoon';
+          state.dragPos = { ...pt };
+          canvas.setPointerCapture(e.pointerId);
+          return;
+        }
+        if (hitTest(pt.x, pt.y, state.layout.pot, 18)) {
+          if (state.isLidOn) {
+            toggleLid();
+          } else {
+            stirRice();
+          }
+          return;
+        }
+      }
+
+      // Clic rápido en cualquier parte del escenario según el paso activo para máxima sencillez
+      if (state.step === 1) {
+        pourRiceStep(25);
+      } else if (state.step === 2) {
+        pourWaterStep(16);
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.draggingItem) return;
+      const pt = getCanvasPoint(e);
+      state.dragPos = { ...pt };
+
+      // Si arrastra la cuchara sobre la olla en el paso 5, revuelve suavemente
+      if (state.draggingItem === 'spoon' && state.step === 5 && !state.isLidOn) {
+        const { pot } = state.layout;
+        const dist = Math.hypot(pt.x - pot.x, pt.y - (pot.y - 25));
+        if (dist < 105 && state.stirAnim < 0.25 && state.stirCount < 3) {
+          stirRice();
+        }
+      }
+    });
+
+    function releaseDrag(e) {
+      if (!state.draggingItem) return;
+      const item = state.draggingItem;
+      const pt = getCanvasPoint(e);
+      const { pot } = state.layout;
+      const nearPot = Math.hypot(pt.x - pot.x, pt.y - (pot.y - 45)) < 145;
+
+      if (item === 'riceBag' && state.step === 1 && nearPot) {
+        pourRiceStep(25);
+      } else if (item === 'waterJug' && state.step === 2 && nearPot) {
+        pourWaterStep(18);
+      } else if (item === 'spoon' && state.step === 5 && !state.isLidOn && nearPot) {
+        stirRice();
+      }
+
+      state.draggingItem = null;
+      state.isPouringWaterDrag = false;
+      state.isPouringRiceDrag = false;
+      layoutUtensilsHome();
+    }
+
+    canvas.addEventListener('pointerup', releaseDrag);
+    canvas.addEventListener('pointercancel', releaseDrag);
+
+    // Botones de control
+    soundToggleBtn.addEventListener('click', () => {
+      const enabled = sound.toggle();
+      soundIcon.textContent = enabled ? '🔊' : '🔇';
+      soundLabel.textContent = enabled ? 'Sonido ON' : 'Silencio';
+    });
+
+    resetTopBtn.addEventListener('click', resetGame);
+    makeAnotherBtn.addEventListener('click', resetGame);
+
+    addRiceBtn.addEventListener('click', () => pourRiceStep(25));
+    nextAfterRiceBtn.addEventListener('click', () => goToStep(2));
+
+    pourWaterBtn.addEventListener('pointerdown', () => {
+      state.isPouringWaterBtn = true;
+      pourWaterStep(12);
+    });
+    window.addEventListener('pointerup', () => {
+      state.isPouringWaterBtn = false;
+    });
+    nextAfterWaterBtn.addEventListener('click', () => goToStep(3));
+
+    addSaltBtn.addEventListener('click', applySalt);
+    addOilBtn.addEventListener('click', applyOil);
+    startCookBtn.addEventListener('click', () => goToStep(4));
+
+    cheerCookBtn.addEventListener('click', () => {
+      state.potBounce = 0.85;
+      state.potHappyTimer = 1.4;
+      sound.playPop(720, 0.09);
+      spawnHeartParticle(state.layout.pot.x + (Math.random() - 0.5) * 35, state.layout.pot.y - 68);
+      showToast('¡Ánimo, arrocito!');
+    });
+
+    uncoverBtn.addEventListener('click', toggleLid);
+    stirBtn.addEventListener('click', stirRice);
+    serveBtn.addEventListener('click', serveRice);
+
+    // -----------------------------
+    // 11. LOOP DE ANIMACIÓN
+    // -----------------------------
+    let lastTimestamp = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTimestamp) / 1000);
+      lastTimestamp = now;
+
+      update(dt);
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    updateUI();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
